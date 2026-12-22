@@ -1,0 +1,796 @@
+{
+ "date": "2026-12-21",
+ "title": "Stripe의 Claude Code 활용 (패트릭 콜리슨)",
+ "videos": [
+  {
+   "kind": "news",
+   "label": "영상 1",
+   "title": "Patrick Collison on Claude Code at Stripe",
+   "url": "https://www.youtube.com/watch?v=S_lzYIvtEaQ"
+  }
+ ],
+ "transcript": [
+  {
+   "video": "news",
+   "range": "00:00–17:50",
+   "topic": "전체 스크립트 (업로더 자막, 자막 단위)",
+   "lines": [
+    {
+     "t": "00:00",
+     "en": "- But our house, we installed a weather station.",
+     "ko": "- 그런데 우리 집에 기상 관측소를 설치했어요."
+    },
+    {
+     "t": "00:02",
+     "en": "With Claude, I could design from scratch a multimodal model, and it predicts afternoon weather better than the National Weather Service.",
+     "ko": "Claude로 멀티모달 모델을 처음부터 설계할 수 있었는데, 국립기상청보다 오후 날씨를 더 잘 예측해요."
+    },
+    {
+     "t": "00:12",
+     "en": "(bright pleasant music)",
+     "ko": "(밝고 경쾌한 음악)"
+    },
+    {
+     "t": "00:24",
+     "en": "- I think a lot of people in the industry, they tried to move to Claude VMs. They tried to move to these remote environments. What gave you the conviction to do this?",
+     "ko": "- 업계의 많은 사람이 Claude용 가상 머신, 이런 원격 환경으로 옮기려고 했죠. 무엇 때문에 이렇게 하겠다고 확신하셨나요?"
+    },
+    {
+     "t": "00:31",
+     "en": "- Well, reliability and security are really important for us.",
+     "ko": "- 저희에겐 안정성과 보안이 정말 중요하거든요."
+    },
+    {
+     "t": "00:35",
+     "en": "Stripe operates with five and a half nines of reliability, so extreme reliability for our core APIs.",
+     "ko": "Stripe는 99.9995% 수준의 안정성으로 운영돼요. 핵심 API에 극도의 안정성이 있는 거죠."
+    },
+    {
+     "t": "00:42",
+     "en": "But at the same time, we want to be developing and launching new products and adding new features extremely quickly. We want to have continuous deployment of our API.",
+     "ko": "동시에 새 제품을 개발·출시하고 새 기능을 아주 빠르게 추가하고 싶어요. API를 지속적으로 배포하고 싶은 거죠."
+    },
+    {
+     "t": "00:50",
+     "en": "And across financial services, the way things typically work is maybe things get deployed once a month, once a quarter, certain places once a half.",
+     "ko": "금융업계 전반에선 보통 한 달에 한 번, 분기에 한 번, 어떤 곳은 반기에 한 번 배포해요."
+    },
+    {
+     "t": "00:59",
+     "en": "And I mean, that provides a kind of local stability, but of course at two enormous costs when you don't get quick feedback from customers, you can't ship things on a regular basis.",
+     "ko": "그러면 일종의 국지적 안정은 얻지만, 물론 두 가지 엄청난 대가가 있어요. 고객에게서 빠른 피드백을 못 받고, 정기적으로 출시하지 못하죠."
+    },
+    {
+     "t": "01:09",
+     "en": "But then also it does mean that these moments of migration are incredibly fraught and scary because you've this accumulated detritus of months of progress.",
+     "ko": "게다가 몇 달 치 변경이 잔해처럼 쌓여 있으니 이전(마이그레이션)하는 순간이 엄청나게 위태롭고 무서워져요."
+    },
+    {
+     "t": "01:20",
+     "en": "And so we though that was totally untenable.",
+     "ko": "그래서 그건 도저히 유지할 수 없다고 생각했어요."
+    },
+    {
+     "t": "01:21",
+     "en": "In fact, when we're developing things, we want feedback from our customers multiple times a day. And so we really weren't willing to compromise on this.",
+     "ko": "사실 개발할 때 하루에도 여러 번 고객 피드백을 받고 싶거든요. 그래서 이 부분은 절대 타협하지 않으려 했어요."
+    },
+    {
+     "t": "01:28",
+     "en": "And so in order to achieve five and a half nines of reliability, but with this continuous process of feature evolution development, we though we really needed to invest in the end-to-end development and quality assurance process.",
+     "ko": "그래서 99.9995% 안정성을 지키면서 기능을 계속 발전시키려면, 개발과 품질 보증 과정 전체에 투자해야 한다고 봤어요."
+    },
+    {
+     "t": "01:42",
+     "en": "And so the devboxes are just the first part of that, and we can have some instrumentation there and observability and operational characteristics and so forth.",
+     "ko": "데브박스(개발용 가상 환경)는 그 첫 부분일 뿐이고, 거기서 계측, 관측 가능성, 운영 특성 같은 걸 갖출 수 있어요."
+    },
+    {
+     "t": "01:49",
+     "en": "And then a whole process of incremental deployment where you first roll it out to, you know, a handful of machines and then 1% of machines and some progressive rollout strategy from there.",
+     "ko": "그다음 점진적 배포 과정이 있어요. 먼저 몇 대의 서버에, 그다음 1%에, 거기서 단계적으로 확대하는 전략이죠."
+    },
+    {
+     "t": "02:00",
+     "en": "But I guess the general reason for our conviction, we needed extreme reliability and security,",
+     "ko": "확신한 전반적 이유는, 극도의 안정성과 보안,"
+    },
+    {
+     "t": "02:08",
+     "en": "extreme velocity, and I think it's the only way to achieve both.",
+     "ko": "극도의 속도가 모두 필요했고, 둘 다 이루는 유일한 방법이 이거라고 생각했기 때문이에요."
+    },
+    {
+     "t": "02:10",
+     "en": "- It's incredibly impressive, the bar that you've been able to hit.",
+     "ko": "- 달성하신 기준이 정말 인상적이에요."
+    },
+    {
+     "t": "02:13",
+     "en": "And I feel like everyone in the industry looks to Stripe as the company that sets the bar for reliability. - That's very nice to hear.",
+     "ko": "업계 모두가 Stripe를 안정성의 기준을 세우는 회사로 보는 것 같아요. - 그렇게 말씀해 주시니 좋네요."
+    },
+    {
+     "t": "02:22",
+     "en": "We obviously were working extremely hard to sustain that.",
+     "ko": "그걸 유지하려고 정말 열심히 일하고 있죠."
+    },
+    {
+     "t": "02:25",
+     "en": "It's been interesting for us in the era of agentic development where obviously there's a question of, well, will AI be a tailwind or a headwind here?",
+     "ko": "에이전트 개발 시대에 흥미로운 점은, AI가 여기서 순풍이 될지 역풍이 될지라는 질문이에요."
+    },
+    {
+     "t": "02:34",
+     "en": "And there are obviously a lot of concerns of, well, if people are writing code so much faster and maybe they're not reviewing each line of the code",
+     "ko": "사람들이 코드를 훨씬 빨리 쓰고, 어쩌면 코드 한 줄 한 줄을"
+    },
+    {
+     "t": "02:41",
+     "en": "with quite as much scrutiny, lots of speculation as to which way this will cut.",
+     "ko": "예전만큼 꼼꼼히 검토하지 않는다면 어떻게 될지 우려가 많고, 어느 쪽으로 갈지 추측도 많아요."
+    },
+    {
+     "t": "02:46",
+     "en": "I was speaking with one engineer at Stripe this morning, and over the course of H1, he had more than 600 pull requests merged.",
+     "ko": "오늘 아침 Stripe의 한 엔지니어와 얘기했는데, 상반기 동안 그가 병합한 PR이 600개가 넘었어요."
+    },
+    {
+     "t": "02:55",
+     "en": "Every single one was written with AI, and exactly one of those pull requests had to be reverted, which at least suggests that it is possible",
+     "ko": "하나도 빠짐없이 AI로 작성됐고, 그중 되돌려야 했던 건 딱 하나였어요. 적어도 이건"
+    },
+    {
+     "t": "03:03",
+     "en": "to have this enormously accelerated development rate and with still empirically quite high reliability.",
+     "ko": "개발 속도를 엄청나게 높이면서도 실제로 꽤 높은 안정성을 유지할 수 있다는 걸 보여 줘요."
+    },
+    {
+     "t": "03:09",
+     "en": "Minions of this thing on top of it, which are a way to orchestrate VMs with prompts from Slack or from a web interface",
+     "ko": "그 위에 '미니언'이라는 게 있어요. 슬랙이나 웹 화면에서 프롬프트로 가상 머신을 조율하는 방법이에요."
+    },
+    {
+     "t": "03:17",
+     "en": "or, in principle, from any tool, you can just ask for some feature to be implemented or some task to be completed.",
+     "ko": "원칙적으로는 어떤 도구에서든 기능 구현이나 작업 완료를 요청할 수 있어요."
+    },
+    {
+     "t": "03:24",
+     "en": "It will create a fully new VM for that and then go and perform all the tasks along the way and then it'll package it up and submit it and build it and run it through our test suite and the whole end-to-end process.",
+     "ko": "그러면 완전히 새 가상 머신을 만들어 모든 작업을 수행하고, 묶어서 제출하고, 빌드하고, 테스트 스위트를 돌리는 전 과정을 처리해요."
+    },
+    {
+     "t": "03:34",
+     "en": "We have seen that quality per pull request over the last 18 months has gone up.",
+     "ko": "지난 18개월간 PR당 품질은 올라갔어요."
+    },
+    {
+     "t": "03:42",
+     "en": "Now, there's still some challenge because the incidents per unit time has gone up slightly.",
+     "ko": "다만 단위 시간당 장애 건수가 조금 늘어서 아직 과제가 있어요."
+    },
+    {
+     "t": "03:49",
+     "en": "And so now they're mostly very minor incidents and all of our secondary mechanisms for catching things before they become problematic have meant",
+     "ko": "대부분 아주 사소한 장애이고, 문제가 되기 전에 잡아내는 2차 장치들 덕분에"
+    },
+    {
+     "t": "03:57",
+     "en": "that our total reliability is essentially unchanged, which we take as quite heartening.",
+     "ko": "전체 안정성은 사실상 그대로예요. 꽤 고무적이라고 봐요."
+    },
+    {
+     "t": "04:03",
+     "en": "And then I think the cool thing is obviously with LLMs and AI and everything else, there's now of course the possibility to build",
+     "ko": "그리고 멋진 점은 LLM과 AI로 이제"
+    },
+    {
+     "t": "04:09",
+     "en": "new observability and new instrumentation and new harnesses and new kinds of automated scrutiny that we couldn't build before.",
+     "ko": "예전엔 못 만들던 새로운 관측·계측 도구, 새 하네스, 새로운 자동 검사를 만들 수 있다는 거예요."
+    },
+    {
+     "t": "04:16",
+     "en": "And so I feel pretty confident that over the next year or two that AI on net will make Stripe quite a bit more reliable. - So tell me a little bit more, like, nuts and bolts.",
+     "ko": "그래서 앞으로 1~2년 동안 AI가 전체적으로 Stripe를 훨씬 더 안정적으로 만들 거라고 꽤 확신해요. - 그럼 실무적인 세부를 좀 더 말씀해 주세요."
+    },
+    {
+     "t": "04:25",
+     "en": "How do you ship faster using AI without trading off against reliability and quality? What are the specific guardrails that you have?",
+     "ko": "안정성과 품질을 희생하지 않고 AI로 어떻게 더 빨리 출시하나요? 구체적으로 어떤 안전장치가 있나요?"
+    },
+    {
+     "t": "04:34",
+     "en": "We wanna ship a model that's really aligned and there's a bunch of protections, there's a prompt injection protection.",
+     "ko": "저희(Anthropic)는 정말 잘 정렬된 모델을 내놓고 싶고, 프롬프트 인젝션 방어 같은 보호 장치가 많아요."
+    },
+    {
+     "t": "04:39",
+     "en": "And then also as the number of pull requests accumulates, how do you make sure that everything remains reliable and that code quality goes up?",
+     "ko": "그리고 PR이 쌓여 갈 때, 모든 게 안정적으로 유지되고 코드 품질이 올라가도록 어떻게 하나요?"
+    },
+    {
+     "t": "04:46",
+     "en": "- It does mostly come back to this idea of relying on invariance and hard barriers rather than",
+     "ko": "- 결국 대부분은, 불변 조건과 넘을 수 없는 장벽에 기대는 거예요."
+    },
+    {
+     "t": "04:58",
+     "en": "things that are somewhat more subjective or discretionary or probabilistic.",
+     "ko": "주관적이거나 재량적이거나 확률적인 것 대신에요."
+    },
+    {
+     "t": "05:03",
+     "en": "And so obviously it's nice if the model is aligned and is more likely to write correct code or secure code or whatever. I mean, nothing's ever perfect.",
+     "ko": "모델이 정렬돼 있어서 올바르고 안전한 코드를 쓸 가능성이 높으면 물론 좋죠. 하지만 완벽한 건 없어요."
+    },
+    {
+     "t": "05:12",
+     "en": "You really do want to rely on guarantees. - That's really interesting.",
+     "ko": "정말로 보장에 기대야 해요. - 정말 흥미롭네요."
+    },
+    {
+     "t": "05:16",
+     "en": "So what I'm hearing is, before AI, there was a lot of benefits to encoding guardrails and constraints as infrastructure. - Yes.",
+     "ko": "그러니까 AI 이전에도 안전장치와 제약을 인프라로 박아 두는 데 이점이 많았다는 거네요. - 네."
+    },
+    {
+     "t": "05:23",
+     "en": "- Because then engineers can make less mistakes.",
+     "ko": "- 그러면 엔지니어가 실수를 덜 할 수 있으니까요."
+    },
+    {
+     "t": "05:25",
+     "en": "And there's also benefits to data segregation and making sure that people just literally can't access data they shouldn't access. And now this is kind of paying dividends.",
+     "ko": "데이터를 분리해서 접근하면 안 되는 데이터에 아예 접근할 수 없게 하는 것도 이점이 있고요. 그게 이제 성과를 내고 있는 거죠."
+    },
+    {
+     "t": "05:34",
+     "en": "- Yeah. I mean, this is full agreement with all of that.",
+     "ko": "- 네, 전부 동의해요."
+    },
+    {
+     "t": "05:36",
+     "en": "And actually we started seriously investing a lot of this, the apparatus and the tagging",
+     "ko": "사실 저희는 이런 장치와 태깅,"
+    },
+    {
+     "t": "05:45",
+     "en": "and the sort of semantically aware guardrails around our data back in 2017.",
+     "ko": "데이터의 의미를 이해하는 안전장치에 2017년부터 본격적으로 투자했어요."
+    },
+    {
+     "t": "05:53",
+     "en": "And it's been a multi-year journey because there's a lot of annotating to do and there's a lot of granular permissioning to do and so forth.",
+     "ko": "주석을 달 것도, 세밀하게 권한을 나눌 것도 많아서 여러 해에 걸친 여정이었어요."
+    },
+    {
+     "t": "06:00",
+     "en": "And we did all of this because we though the security guarantees were so important, but you're right that it kind of accidentally put us in a better position when agentic development came along.",
+     "ko": "보안 보장이 너무 중요하다고 생각해서 한 일이지만, 말씀대로 에이전트 개발 시대가 오자 뜻밖에 유리한 위치에 서게 됐어요."
+    },
+    {
+     "t": "06:10",
+     "en": "- Yeah, and then luckily Claude is great at writing guardrails too. - Indeed, indeed. Yes.",
+     "ko": "- 네, 다행히 Claude는 안전장치를 쓰는 데도 뛰어나죠. - 정말 그래요."
+    },
+    {
+     "t": "06:14",
+     "en": "Well, let's go back to the point where I really, I mean, there's kind of a general question in the world about whether AI and LLMs will be on net, offense advantaging or defense advantaging.",
+     "ko": "세상엔 AI와 LLM이 전체적으로 공격 쪽에 유리할지 방어 쪽에 유리할지라는 질문이 있잖아요."
+    },
+    {
+     "t": "06:26",
+     "en": "But my guess is that in equilibrium in a couple of years, this is all going to be substantially defense advantaging.",
+     "ko": "제 추측으론 몇 년 뒤 균형 상태에선 상당히 방어 쪽에 유리할 거예요."
+    },
+    {
+     "t": "06:34",
+     "en": "- I wanna come back a bit more to how Stripe uses Claude Code. Tell me about how do you use Claude? What are some of the products that you've shipped?",
+     "ko": "- Stripe가 Claude Code를 어떻게 쓰는지로 돌아가 보죠. Claude를 어떻게 쓰고, 어떤 제품을 출시했나요?"
+    },
+    {
+     "t": "06:42",
+     "en": "- Every devbox has Claude Code pre-installed.",
+     "ko": "- 모든 데브박스에 Claude Code가 미리 설치돼 있어요."
+    },
+    {
+     "t": "06:44",
+     "en": "It's the first place people go when just, the median person is going to complete some task. It really has delivered meaningful acceleration.",
+     "ko": "보통의 직원이 어떤 작업을 할 때 가장 먼저 찾는 곳이에요. 정말 의미 있는 가속을 가져왔어요."
+    },
+    {
+     "t": "06:52",
+     "en": "One case that I though was quite informative here was, we had the idea at the beginning of the year of building a thing called Stripe Projects.",
+     "ko": "꽤 시사적이었던 사례가 있는데, 연초에 'Stripe Projects'라는 걸 만들자는 아이디어가 있었어요."
+    },
+    {
+     "t": "06:58",
+     "en": "And this was kind of inspired by Claude Code because when you're building some project with Claud Code, for anything of any materiality or substance,",
+     "ko": "이건 Claude Code에서 영감을 받았어요. Claude Code로 어느 정도 규모나 실체가 있는 프로젝트를 만들면"
+    },
+    {
+     "t": "07:08",
+     "en": "you invariably need to couple that to some other set of services, right?",
+     "ko": "어김없이 다른 서비스들과 연결해야 하잖아요?"
+    },
+    {
+     "t": "07:13",
+     "en": "I want PostHog for logging or I wanna host it on Vercel or I want a database, whatever.",
+     "ko": "로그엔 PostHog, 호스팅은 Vercel, 데이터베이스도 필요하고요."
+    },
+    {
+     "t": "07:19",
+     "en": "Because almost all these companies are Stripe customers already, we thought we could work with them to expose their capabilities in a new way",
+     "ko": "이 회사들 거의 다가 이미 Stripe 고객이라, 함께 그들의 기능을 새로운 방식으로 제공하고"
+    },
+    {
+     "t": "07:27",
+     "en": "and make it incredibly easy for an agent to instantiate an account with them. We had this idea at the beginning of the year.",
+     "ko": "에이전트가 그 서비스 계정을 아주 쉽게 만들 수 있게 하자고 생각했어요. 연초에 나온 아이디어였죠."
+    },
+    {
+     "t": "07:35",
+     "en": "We decided to go and build it.",
+     "ko": "만들기로 했어요."
+    },
+    {
+     "t": "07:36",
+     "en": "It was between two and three engineers for about two months, but from first idea to public launch.",
+     "ko": "엔지니어 두세 명이 약 두 달 동안, 첫 아이디어부터 공개 출시까지 해냈어요."
+    },
+    {
+     "t": "07:47",
+     "en": "And that's not only building the internal APIs and services and harnesses and all the things,",
+     "ko": "내부 API, 서비스, 하네스 같은 걸 만드는 것만이 아니라"
+    },
+    {
+     "t": "07:53",
+     "en": "but also integrating with now about 50 different services and those services all have their own idiosyncrasies and occasional bugs.",
+     "ko": "지금은 약 50개 서비스와 연동하는 것까지요. 그 서비스들은 저마다 특이한 점과 가끔 버그도 있고요."
+    },
+    {
+     "t": "08:03",
+     "en": "And I don't think you could have done that with two to three people in eight weeks in the before times. - What would that have taken before?",
+     "ko": "예전 같으면 두세 명이 8주 만에 해낼 수 없었을 거예요. - 예전엔 얼마나 걸렸을까요?"
+    },
+    {
+     "t": "08:10",
+     "en": "- So I asked one of the engineers involved and his estimate was a bigger team, didn't say exactly much bigger, but a bigger team and six months.",
+     "ko": "- 참여한 엔지니어에게 물어보니 더 큰 팀으로, 정확히 얼마나 큰진 말 안 했지만, 6개월은 걸렸을 거래요."
+    },
+    {
+     "t": "08:19",
+     "en": "Let's just say twice as big a team, I don't know. And I guess that would've been 3x longer. So that's a 6x relative change.",
+     "ko": "팀이 두 배라고 치고, 기간이 세 배니까 상대적으로 6배 차이죠."
+    },
+    {
+     "t": "08:27",
+     "en": "Again, maybe that's an underestimate, who knows, in that.",
+     "ko": "어쩌면 과소평가일 수도 있고요."
+    },
+    {
+     "t": "08:30",
+     "en": "Software engineers are famously optimistic when they estimate software projects.",
+     "ko": "소프트웨어 엔지니어는 프로젝트 기간을 낙관적으로 잡기로 유명하잖아요."
+    },
+    {
+     "t": "08:35",
+     "en": "So maybe we can say at least a 6x feed up, which I mean Stripe has thousands of software engineers and who knows if every project is being accelerated by that magnitude.",
+     "ko": "그러니 적어도 6배 빨라졌다고 할 수 있겠죠. Stripe엔 엔지니어가 수천 명인데 모든 프로젝트가 그만큼 빨라지는지는 모르겠어요."
+    },
+    {
+     "t": "08:44",
+     "en": "I suspect there's a distribution. Some things are massively faster, some things aren't.",
+     "ko": "분포가 있을 거예요. 엄청나게 빨라진 것도, 아닌 것도 있겠죠."
+    },
+    {
+     "t": "08:49",
+     "en": "But again, even we're really pessimistic if it's only, let's just say it's only a 2x improvement across the entirety of what we do, I mean that's obviously still a preposterously large deal.",
+     "ko": "하지만 정말 비관적으로 봐서 전체적으로 두 배 개선뿐이라 해도, 그건 여전히 터무니없이 큰 일이에요."
+    },
+    {
+     "t": "08:59",
+     "en": "- Yeah, yeah, that's huge. So it takes less engineers, they do it faster.",
+     "ko": "- 네, 엄청나죠. 엔지니어는 더 적게, 속도는 더 빠르게."
+    },
+    {
+     "t": "09:02",
+     "en": "What do engineers do to- - Again, with higher quality, at least per pull request. - With higher quality, maintain the reliability bar. So what do engineers do?",
+     "ko": "엔지니어들은 뭘- - 게다가 적어도 PR당 품질은 더 높아요. - 품질도 높고 안정성 기준도 지키고요. 그럼 엔지니어들은 뭘 하나요?"
+    },
+    {
+     "t": "09:10",
+     "en": "You just do more projects? You try more experiments?",
+     "ko": "프로젝트를 더 하나요? 실험을 더 하나요?"
+    },
+    {
+     "t": "09:14",
+     "en": "- I think we definitely create more products and try more experiments and we can see this in the numbers.",
+     "ko": "- 확실히 제품을 더 만들고 실험을 더 해요. 숫자로도 보여요."
+    },
+    {
+     "t": "09:23",
+     "en": "We just had our annual conference sessions and the number of new products and the number of new features.",
+     "ko": "얼마 전 연례 콘퍼런스 Sessions를 했는데, 신제품 수와 새 기능 수가"
+    },
+    {
+     "t": "09:29",
+     "en": "And again, the quantum of a feature is somewhat subjectively and qualitatively defined, but we try to be reasonably consistent year to year.",
+     "ko": "물론 '기능 하나'의 단위는 다소 주관적이지만, 해마다 어느 정도 일관되게 세려고 해요."
+    },
+    {
+     "t": "09:38",
+     "en": "The number of new products and features at sessions this year was wildly ahead of any prior year.",
+     "ko": "올해 Sessions의 신제품·기능 수는 이전 어느 해보다 압도적으로 많았어요."
+    },
+    {
+     "t": "09:44",
+     "en": "The engineering organization was somewhat larger, but clearly there's some kind of productivity effect happening there. So we're certainly building more for customers.",
+     "ko": "엔지니어링 조직이 좀 커지긴 했지만 분명 생산성 효과가 있어요. 확실히 고객을 위해 더 많이 만들고 있죠."
+    },
+    {
+     "t": "09:52",
+     "en": "But the other thing that I find kind of interesting and that cuts against some of the slop concerns is we're undertaking more projects now to improve our architecture and improve our code base.",
+     "ko": "또 흥미로운 점, 그리고 '저질 코드' 우려와 반대되는 점은, 아키텍처와 코드베이스를 개선하는 프로젝트를 더 많이 하고 있다는 거예요."
+    },
+    {
+     "t": "10:02",
+     "en": "And the line from a friend that we often mention at Stripe is that every code base is now the prompt for another code base.",
+     "ko": "Stripe에서 자주 인용하는 친구의 말이 있는데, '이제 모든 코드베이스는 또 다른 코드베이스의 프롬프트'라는 거예요."
+    },
+    {
+     "t": "10:09",
+     "en": "And of course, Jared Sumner, former Stripe, has demonstrated this with the Bun rewrite.",
+     "ko": "전 Stripe 직원인 Jarred Sumner가 Bun을 다시 작성하면서 그걸 보여 줬죠."
+    },
+    {
+     "t": "10:16",
+     "en": "My estimate of the...",
+     "ko": "제 추정으로는..."
+    },
+    {
+     "t": "10:18",
+     "en": "There could be a question of, with AI and with LLMs, should we expect the quality of code at Stripe to be higher or lower in three years? And I think the answer has to be higher.",
+     "ko": "AI와 LLM이 있으니 3년 뒤 Stripe 코드 품질이 높아질지 낮아질지 물을 수 있는데, 답은 높아질 수밖에 없다고 봐요."
+    },
+    {
+     "t": "10:26",
+     "en": "- It's interesting. There's this sort of fluidity between tokens and infrastructure.",
+     "ko": "- 흥미롭네요. 토큰과 인프라 사이에 일종의 유동성이 있는 거죠."
+    },
+    {
+     "t": "10:30",
+     "en": "You could use the tokens to write product code, you can use the tokens to write infrastructure, you can use it to write guardrails.",
+     "ko": "토큰으로 제품 코드를 쓸 수도, 인프라를 쓸 수도, 안전장치를 쓸 수도 있어요."
+    },
+    {
+     "t": "10:37",
+     "en": "And I think people kind of over focus on using it to directly build product, but it's all these intermediary use cases that are some of the most powerful.",
+     "ko": "사람들은 제품을 직접 만드는 데만 너무 집중하는데, 가장 강력한 건 이런 중간 용도들이에요."
+    },
+    {
+     "t": "10:44",
+     "en": "What were some of the barriers that you hit getting AI to this kind of scale internally?",
+     "ko": "사내에서 AI를 이 규모로 키우면서 부딪힌 장벽은 뭐였나요?"
+    },
+    {
+     "t": "10:50",
+     "en": "- In general, it's been adopted very enthusiastically and very completely and very quickly and so forth.",
+     "ko": "- 전반적으로 아주 열정적으로, 아주 완전하게, 아주 빠르게 도입됐어요."
+    },
+    {
+     "t": "10:59",
+     "en": "So in some sense, it feels funny to ask out the barriers given the adoption fervor.",
+     "ko": "그래서 그 열기를 생각하면 장벽을 묻는 게 좀 우습게 느껴지기도 해요."
+    },
+    {
+     "t": "11:04",
+     "en": "The phase changes were definitely Claude Code itself as a modality.",
+     "ko": "단계적 전환점은 분명 Claude Code라는 방식 자체였어요."
+    },
+    {
+     "t": "11:11",
+     "en": "So thank you for that.",
+     "ko": "그 점 감사드려요."
+    },
+    {
+     "t": "11:13",
+     "en": "And the model improvements of late last year, another inflection point.",
+     "ko": "그리고 작년 말의 모델 개선이 또 하나의 변곡점이었고요."
+    },
+    {
+     "t": "11:20",
+     "en": "I think over the course of this year, I think the main thing that people had to wrap their minds around is getting a sense for what's possible and how one can now work.",
+     "ko": "올해 사람들이 이해해야 했던 핵심은, 무엇이 가능하고 이제 어떻게 일할 수 있는지 감을 잡는 거였어요."
+    },
+    {
+     "t": "11:30",
+     "en": "One person at Stripe, the way he likes to work is he will work with the smartest model available",
+     "ko": "Stripe의 한 사람은 가장 똑똑한 모델과 함께"
+    },
+    {
+     "t": "11:39",
+     "en": "to construct a very complicated, extensive plan, but really invest a lot in the planning process",
+     "ko": "아주 복잡하고 방대한 계획을 세우는 데 정말 공을 많이 들이고,"
+    },
+    {
+     "t": "11:46",
+     "en": "and then maybe dispatch 10 different devboxes with different agents executing different parts of the plan.",
+     "ko": "그다음 데브박스 10개에 각기 다른 에이전트를 보내 계획의 다른 부분을 실행하게 해요."
+    },
+    {
+     "t": "11:54",
+     "en": "And they might work all day, or in the extreme case, even for multiple days on implementing this.",
+     "ko": "그들은 종일, 극단적인 경우엔 며칠씩 그걸 구현하기도 해요."
+    },
+    {
+     "t": "12:03",
+     "en": "That's a very different way of working, right?",
+     "ko": "아주 다른 방식의 일이죠?"
+    },
+    {
+     "t": "12:04",
+     "en": "It's only very different to how things worked pre-AI, but it's kind of non-obvious even given Claude Code that, oh, I can, the quantum of labor can actually be so extensive.",
+     "ko": "AI 이전과 다를 뿐 아니라, Claude Code가 있어도 '한 번에 맡길 일의 양이 이렇게 클 수 있구나'는 잘 떠오르지 않아요."
+    },
+    {
+     "t": "12:17",
+     "en": "And again, if properly orchestrated and guided that the model is capable of such extensive self-verification.",
+     "ko": "제대로 조율하고 이끌어 주면 모델이 그렇게 폭넓게 스스로 검증할 수 있다는 것도요."
+    },
+    {
+     "t": "12:25",
+     "en": "I think that recently I myself undervalued the plan modality and I guess goals have also",
+     "ko": "저도 최근까지 계획 방식을 과소평가했고, 목표(goals) 기능도"
+    },
+    {
+     "t": "12:33",
+     "en": "made a lot of progress over the course of this year and I've changed how I use the model.",
+     "ko": "올해 많이 발전해서 모델 쓰는 방식을 바꿨어요."
+    },
+    {
+     "t": "12:36",
+     "en": "So anyway, I think there's just kind of getting intuition for the ever changing and moving target of the modality.",
+     "ko": "어쨌든 계속 바뀌고 움직이는 이 방식에 대한 직관을 기르는 게 관건이에요."
+    },
+    {
+     "t": "12:41",
+     "en": "- Yeah, I have this giant graveyard of these projects that I started but never finished. - Right. - And that's just not really a thing anymore.",
+     "ko": "- 네, 저도 시작만 하고 못 끝낸 프로젝트의 거대한 무덤이 있는데요. - 그렇죠. - 이제 그런 게 없어요."
+    },
+    {
+     "t": "12:48",
+     "en": "You kind of finish every project and then you decide, do I want this or not? - Yes, exactly.",
+     "ko": "모든 프로젝트를 일단 끝내 놓고 이걸 원하는지 아닌지 정하는 거죠. - 네, 바로 그거예요."
+    },
+    {
+     "t": "12:52",
+     "en": "And it's definitely the case that shower thoughts now get translated to actual existence at a far higher rate.",
+     "ko": "샤워하다 떠오른 생각이 실제로 만들어지는 비율이 훨씬 높아졌어요."
+    },
+    {
+     "t": "13:01",
+     "en": "I think the returns to being curious have gotten much higher.",
+     "ko": "호기심이 주는 보상이 훨씬 커졌어요."
+    },
+    {
+     "t": "13:05",
+     "en": "- I wanna talk a little bit about what you're saying on the Stripe side about how AI is changing business.",
+     "ko": "- AI가 비즈니스를 어떻게 바꾸는지 Stripe 쪽에서 보시는 걸 얘기해 보고 싶어요."
+    },
+    {
+     "t": "13:12",
+     "en": "One of the things I've been thinking about is, with AI, it is much easier for small teams to compete against much larger teams in a way that you just couldn't do before.",
+     "ko": "제가 생각해 온 건, AI 덕분에 작은 팀이 훨씬 큰 팀과 예전엔 불가능했던 방식으로 경쟁하기가 훨씬 쉬워졌다는 거예요."
+    },
+    {
+     "t": "13:23",
+     "en": "- Yep. - And I do these talks at Y Combinator every three months or whatever, and I used to ask, \"Who uses Claude Code? Raise your hand.\"",
+     "ko": "- 네. - 제가 석 달마다 Y Combinator에서 강연하는데, 예전엔 'Claude Code 쓰는 사람 손 들어 보세요'라고 물었어요."
+    },
+    {
+     "t": "13:30",
+     "en": "And when we first released Claude Code, a few hands went up, then at some point every hand goes up.",
+     "ko": "처음 출시했을 땐 몇 명만 손을 들었는데, 어느 순간 모두가 들더라고요."
+    },
+    {
+     "t": "13:34",
+     "en": "And now I ask a different question 'cause that's not a useful question anymore. I ask, who writes 100% of their code using AI?",
+     "ko": "이제 그 질문은 의미가 없어서 다른 걸 물어요. 코드를 100% AI로 쓰는 사람?"
+    },
+    {
+     "t": "13:41",
+     "en": "And now it's roughly, I think like 70% of people write 100% at these very small startups.",
+     "ko": "지금은 이런 아주 작은 스타트업에서 약 70%가 100% AI로 쓴대요."
+    },
+    {
+     "t": "13:48",
+     "en": "I think there's more startups than before. They're moving more quickly than they were before. They're tackling more ambitious problems. - Yeah.",
+     "ko": "스타트업이 예전보다 많고, 더 빨리 움직이고, 더 야심 찬 문제에 도전하는 것 같아요. - 네."
+    },
+    {
+     "t": "13:56",
+     "en": "- I'm curious if you're seeing this in the data.",
+     "ko": "- 데이터에서도 그게 보이는지 궁금해요."
+    },
+    {
+     "t": "13:58",
+     "en": "- Stripe launched 15 years ago, so we have a decade and a half longitudinal time series of firm creation,",
+     "ko": "- Stripe는 15년 전에 출범해서 15년 치 기업 설립 시계열 데이터가 있어요."
+    },
+    {
+     "t": "14:05",
+     "en": "but Stripe has been fairly popular among developers for a reasonable number of years.",
+     "ko": "Stripe는 꽤 오랫동안 개발자들 사이에서 인기가 있었죠."
+    },
+    {
+     "t": "14:11",
+     "en": "And so I think what we see in our time series is some kind of proxy for what's happening in the ecosystem overall.",
+     "ko": "그래서 저희 시계열은 생태계 전체에서 일어나는 일의 대리 지표 같은 거예요."
+    },
+    {
+     "t": "14:16",
+     "en": "And for example, during March of 2020, we saw a significant acceleration in new business creation on Stripe for kind of obvious reasons.",
+     "ko": "예를 들어 2020년 3월엔 뻔한 이유로 Stripe에서 신규 사업 설립이 크게 늘었어요."
+    },
+    {
+     "t": "14:25",
+     "en": "The reason I bring this up is because the acceleration that we've seen over the last year is, on a relative basis, much larger than any prior acceleration that we've ever seen.",
+     "ko": "이 얘기를 하는 건, 지난 1년간의 증가가 상대적으로 이전 어느 증가보다 훨씬 크기 때문이에요."
+    },
+    {
+     "t": "14:35",
+     "en": "The number of new businesses launching on Stripe per unit time is up by roughly a factor of two.",
+     "ko": "Stripe에서 단위 시간당 출범하는 신규 사업 수가 대략 두 배로 늘었어요."
+    },
+    {
+     "t": "14:41",
+     "en": "And again, as kind of a one proxy metric for coverage, about a quarter of all Delaware corporations are now incorporated with Stripe.",
+     "ko": "포괄 범위를 보여 주는 대리 지표로, 지금 델라웨어 법인의 약 4분의 1이 Stripe를 통해 설립돼요."
+    },
+    {
+     "t": "14:50",
+     "en": "And of the ones that aren't, lots of them are, like, random subsidiaries for a, you know, multinational or something.",
+     "ko": "나머지 상당수는 다국적 기업의 자회사 같은 거고요."
+    },
+    {
+     "t": "14:55",
+     "en": "So I think of the true startups, it's an even larger fraction than 25%.",
+     "ko": "그러니 진짜 스타트업 중에선 25%보다 훨씬 큰 비율일 거예요."
+    },
+    {
+     "t": "15:01",
+     "en": "So I think we're seeing this pretty representative and what we see is this huge acceleration.",
+     "ko": "그래서 꽤 대표성 있는 데이터를 보고 있다고 생각하고, 거기서 엄청난 가속이 보여요."
+    },
+    {
+     "t": "15:06",
+     "en": "And interestingly, the acceleration is, it's quite broad based in the sense that we see the same thing in most countries.",
+     "ko": "흥미롭게도 이 가속은 대부분의 나라에서 똑같이 보인다는 점에서 꽤 광범위해요."
+    },
+    {
+     "t": "15:13",
+     "en": "And in fact, in many cases, government data hasn't even woken up to this yet.",
+     "ko": "사실 많은 경우 정부 통계는 아직 이걸 알아채지도 못했어요."
+    },
+    {
+     "t": "15:18",
+     "en": "And we recently published a piece in the Stripe economics, Substack, about how the UK's official company statistics show a year-over-year decline in new company creation.",
+     "ko": "최근 Stripe 경제 분석 Substack에 글을 올렸는데, 영국 공식 통계는 신규 법인 설립이 전년 대비 감소했다고 나와요."
+    },
+    {
+     "t": "15:27",
+     "en": "Whereas in fact, and we kind of walk through the methodology in the post, we think the UK is seeing a huge surge in new entrepreneurship.",
+     "ko": "하지만 실제로는, 글에서 방법론을 설명했는데, 영국에서 신규 창업이 크게 급증하고 있다고 봐요."
+    },
+    {
+     "t": "15:33",
+     "en": "And what we see is that the average revenue per new business is going up, not down.",
+     "ko": "그리고 신규 사업당 평균 매출이 줄지 않고 늘고 있어요."
+    },
+    {
+     "t": "15:39",
+     "en": "So it's way more companies and the average outcome is improving.",
+     "ko": "회사는 훨씬 많아지고 평균 성과도 좋아지는 거죠."
+    },
+    {
+     "t": "15:43",
+     "en": "And if you partition it to look at businesses reaching 100K or a million or again, any kind of arbitrary revenue threshold, those are also all up very substantially.",
+     "ko": "매출 10만 달러, 100만 달러 같은 임의의 기준을 넘은 사업으로 나눠 봐도 모두 크게 늘었어요."
+    },
+    {
+     "t": "15:56",
+     "en": "And so I think it's just a straightforwardly better time for entrepreneurship",
+     "ko": "그래서 창업하기에 그냥 명백히 더 좋은 시기예요."
+    },
+    {
+     "t": "16:04",
+     "en": "than it was in the relatively recent past, and that's pretty exciting.",
+     "ko": "비교적 최근 과거보다요. 꽤 신나는 일이죠."
+    },
+    {
+     "t": "16:08",
+     "en": "And I think it's also one of the concerns with AI is that it will bring about a more centralized economy.",
+     "ko": "AI에 대한 우려 중 하나는 경제가 더 집중될 거라는 거잖아요."
+    },
+    {
+     "t": "16:17",
+     "en": "But in the micro data that we observe, we certainly see evidence for the opposite where there is more new firm creation happening,",
+     "ko": "하지만 저희가 보는 미시 데이터에선 분명 그 반대의 증거가 보여요. 신규 기업 설립이 늘고,"
+    },
+    {
+     "t": "16:26",
+     "en": "those firms are more likely to succeed and growth rates overall are improving. So we're pretty excited.",
+     "ko": "그 기업들이 성공할 가능성도 높고, 전체 성장률도 좋아지고 있어요. 그래서 꽤 기대돼요."
+    },
+    {
+     "t": "16:32",
+     "en": "- Has this changed the kinds of products that you're building? Has it changed how you think about your own product?",
+     "ko": "- 이게 만드는 제품의 종류를 바꿨나요? 자사 제품에 대한 생각은요?"
+    },
+    {
+     "t": "16:37",
+     "en": "- We're thinking about how are all the agents and the Claude Code instances, how are they gonna use Stripe directly themselves, right?",
+     "ko": "- 모든 에이전트와 Claude Code 인스턴스가 Stripe를 직접 어떻게 쓸지 생각하고 있어요."
+    },
+    {
+     "t": "16:46",
+     "en": "And both the Stripe product and just how will they transact more broadly?",
+     "ko": "Stripe 제품뿐 아니라, 더 넓게 그들이 어떻게 거래할지도요."
+    },
+    {
+     "t": "16:50",
+     "en": "And so we're just thinking a lot about a world where most transactions, agents are the counterparties on both sides. And so how does an agent sign up for Stripe?",
+     "ko": "대부분의 거래에서 양쪽 당사자가 모두 에이전트인 세상을 많이 생각해요. 에이전트는 Stripe에 어떻게 가입할까?"
+    },
+    {
+     "t": "16:59",
+     "en": "How does an agent use Stripe? Is MCP enough? What should the Stripe CLI do?",
+     "ko": "에이전트는 Stripe를 어떻게 쓸까? MCP로 충분할까? Stripe CLI는 뭘 해야 할까?"
+    },
+    {
+     "t": "17:04",
+     "en": "How to make sure that everything in Stripe can be orchestrated and conducted from the CLI or in some other way that is accessible to agents?",
+     "ko": "Stripe의 모든 기능을 CLI나 에이전트가 접근할 수 있는 다른 방식으로 조율하고 실행할 수 있게 하려면?"
+    },
+    {
+     "t": "17:12",
+     "en": "How will agents pay each other? What currency will they use?",
+     "ko": "에이전트끼리 어떻게 돈을 낼까? 어떤 통화를 쓸까?"
+    },
+    {
+     "t": "17:14",
+     "en": "- It's not just agent economy, but it's like agent to agent economy. - Yes.",
+     "ko": "- 그냥 에이전트 경제가 아니라 에이전트 간 경제네요. - 네."
+    },
+    {
+     "t": "17:18",
+     "en": "Again, the Stripe house view is that most transactions will be between agents within, call it three years.",
+     "ko": "Stripe의 공식 전망은, 대략 3년 안에 대부분의 거래가 에이전트 사이에서 일어날 거라는 거예요."
+    },
+    {
+     "t": "17:27",
+     "en": "It may not be the case that most of the dollar volume is directly between agents, but I'll be sort of surprised",
+     "ko": "금액 기준으로 대부분이 에이전트 간 직거래는 아닐 수 있지만,"
+    },
+    {
+     "t": "17:33",
+     "en": "if there isn't just a whirling vortex of reasonably small agent to agent payments. - Patrick, thank you so much for coming by.",
+     "ko": "꽤 작은 에이전트 간 결제가 소용돌이처럼 오가지 않는다면 좀 놀랄 거예요. - 패트릭, 와 주셔서 정말 감사해요."
+    },
+    {
+     "t": "17:41",
+     "en": "- Thank you for having me. That's super fun. - Yeah, that was great.",
+     "ko": "- 불러 주셔서 감사해요. 정말 재밌었어요. - 네, 좋았어요."
+    },
+    {
+     "t": "17:43",
+     "en": "I think I got to, like, half the questions. (chuckles) (bright music)",
+     "ko": "질문의 절반 정도밖에 못 한 것 같네요. (웃음) (밝은 음악)"
+    }
+   ]
+  }
+ ]
+}
