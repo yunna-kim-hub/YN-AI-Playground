@@ -1,0 +1,55 @@
+{
+  "manifest_version": 3,
+  "name": "자막노트 (SubNote)",
+  "version": "1.0.0",
+  "description": "넷플릭스 한영 동시 자막, 단어 사전, 문구 저장으로 영어를 공부하는 개인용 확장 프로그램",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "storage",
+    "unlimitedStorage"
+  ],
+  "host_permissions": [
+    "https://www.netflix.com/*",
+    "https://*.nflxvideo.net/*",
+    "https://*.nflxso.net/*",
+    "https://translate.googleapis.com/*"
+  ],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "action": {
+    "default_title": "자막노트 문구장 열기"
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.netflix.com/*"
+      ],
+      "js": [
+        "src/page.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://www.netflix.com/*"
+      ],
+      "js": [
+        "src/core.js",
+        "src/store.js",
+        "src/overlay-css.js",
+        "src/content.js"
+      ],
+      "css": [
+        "src/page.css"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}

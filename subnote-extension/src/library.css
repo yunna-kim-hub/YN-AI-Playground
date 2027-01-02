@@ -1,0 +1,28 @@
+:root { color-scheme: light dark; --bg: #eff6f5; --card: #fff; --ink: #10252c; --dim: #557077; --line: #cfe0de; --accent: #0f766e; }
+@media (prefers-color-scheme: dark) { :root { --bg: #0c1f27; --card: #14303a; --ink: #eef6f5; --dim: #9bb5b8; --line: #24454f; --accent: #5eead4; } }
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 900px; padding: 32px 20px 90px; background: var(--bg); color: var(--ink); font: 16px/1.55 "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif; }
+header { display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; align-items: center; }
+h1 { font-size: 24px; margin: 0; display: flex; gap: 10px; align-items: center; }
+button, select, input, textarea { font: inherit; color: inherit; }
+.tools, .filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.tools button, #undo button { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 7px 13px; cursor: pointer; font-size: 14px; }
+.tools button:hover { border-color: var(--accent); }
+.filters { margin: 22px 0 14px; }
+.filters input[type=search] { flex: 1 1 220px; }
+.filters input[type=search], .filters select { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 11px; max-width: 240px; }
+.filters input[type=search] { max-width: none; }
+#count { color: var(--dim); font-size: 14px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+article { background: var(--card); border-radius: 12px; padding: 16px 18px; margin-bottom: 10px; }
+.en { font-size: 20px; font-weight: 650; white-space: pre-line; overflow-wrap: anywhere; }
+.ko { white-space: pre-line; margin-top: 2px; }
+.ctx { color: var(--dim); font-size: 14px; white-space: pre-line; }
+.hide .ko { filter: blur(7px); } .hide .ko:hover { filter: none; }
+.note { width: 100%; margin-top: 8px; border: 0; border-bottom: 1px solid var(--line); background: none; padding: 5px 0; resize: none; field-sizing: content; min-height: 34px; font-size: 15px; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; margin-top: 8px; font-size: 14px; color: var(--dim); }
+.meta a { color: var(--accent); } .meta button { background: none; border: 0; padding: 2px 0; cursor: pointer; color: var(--dim); text-decoration: underline; text-underline-offset: 3px; }
+.meta .gap { flex: 1; }
+.empty { color: var(--dim); padding: 50px 0; text-align: center; }
+#undo { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: #10252c; color: #fff; border-radius: 10px; padding: 10px 14px; display: flex; gap: 14px; align-items: center; border: 1px solid var(--line); }
+#undo[hidden] { display: none; } #undo button { background: #5eead4; color: #10252c; border: 0; }

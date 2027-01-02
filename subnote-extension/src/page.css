@@ -1,0 +1,3 @@
+/* 자막노트가 대신 그릴 때만 기본 자막을 숨긴다 (실시간 모드에서 읽어야 하므로 투명 처리) */
+html.subnote-on .player-timedtext { opacity: 0 !important; }
+html.subnote-panel .watch-video { width: calc(100% - 380px) !important; }
